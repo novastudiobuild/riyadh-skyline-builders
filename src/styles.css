@@ -103,7 +103,7 @@
   --color-gold-glow: var(--gold-glow);
   --color-whatsapp: var(--whatsapp);
   --font-sans: "Tajawal", system-ui, sans-serif;
-  --font-display: "Reem Kufi", "Tajawal", sans-serif;
+  --font-display: "IBM Plex Sans Arabic", "Tajawal", sans-serif;
 }
 
 @utility text-gold-gradient {

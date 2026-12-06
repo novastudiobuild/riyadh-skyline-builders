@@ -1,5 +1,18 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ClientOnly } from "@tanstack/react-router";
+import { ClientOnly, createFileRoute } from "@tanstack/react-router";
+import {
+  BadgeCheck,
+  Building2,
+  ClipboardCheck,
+  Clock3,
+  DraftingCompass,
+  HardHat,
+  Layers3,
+  Lightbulb,
+  MapPin,
+  Phone,
+  ShieldCheck,
+  Hammer,
+} from "lucide-react";
 import { lazy, Suspense, useEffect } from "react";
 import p1 from "../assets/p1.jpg";
 import p2 from "../assets/p2.jpg";
@@ -27,22 +40,32 @@ export const Route = createFileRoute("/")({
 });
 
 const services = [
-  { n: "01", t: "المقاولات العامة", d: "تنفيذ المباني السكنية والتجارية من الأساسات حتى التسليم، وفق كود البناء السعودي وأعلى معايير السلامة." },
-  { n: "02", t: "الترميم والتجديد", d: "إعادة تأهيل الفلل والمكاتب والواجهات بتشطيبات فاخرة تعيد للمبنى قيمته وحداثته." },
-  { n: "03", t: "إدارة المشاريع", d: "تخطيط وجدولة ومتابعة إشرافية دقيقة تضمن التسليم في الوقت وضمن الميزانية." },
+  { icon: Building2, title: "المقاولات العامة", description: "تنفيذ سكني وتجاري من الأساسات إلى التسليم." },
+  { icon: Hammer, title: "الترميم والتجديد", description: "تجديد الفلل والمكاتب بتشطيبات عصرية." },
+  { icon: ClipboardCheck, title: "إدارة المشاريع", description: "جدولة ومتابعة تضمن الوقت والميزانية." },
+  { icon: DraftingCompass, title: "التصميم والتراخيص", description: "تنسيق التصاميم وإجراءات الاعتماد بكفاءة." },
+  { icon: HardHat, title: "الإشراف الهندسي", description: "مراقبة التنفيذ وفق كود البناء السعودي." },
+  { icon: Layers3, title: "التشطيبات الفاخرة", description: "تفاصيل راقية ترفع قيمة كل مساحة." },
 ];
 
 const projects = [
-  { img: p1, t: "فيلا سكنية فاخرة", l: "حي الملقا، الرياض", y: "2025" },
-  { img: p2, t: "برج مكاتب تجاري", l: "طريق الملك فهد، الرياض", y: "2024" },
-  { img: p3, t: "ترميم مجلس وصالات", l: "حي النخيل، الرياض", y: "2024" },
+  { img: p1, location: "حي الملقا، الرياض", title: "فيلا سكنية فاخرة", impact: "مساحات عصرية بتشطيبات راقية." },
+  { img: p2, location: "طريق الملك فهد، الرياض", title: "برج مكاتب تجاري", impact: "بيئة عمل متكاملة بكفاءة أعلى." },
+  { img: p3, location: "حي النخيل، الرياض", title: "ترميم مجلس وصالات", impact: "تجديد كامل يحفظ الطابع ويعزز الراحة." },
 ];
 
 const stats = [
-  ["+15", "عامًا من الخبرة"],
-  ["+120", "مشروعًا منجزًا"],
-  ["+300", "مهندس وفني"],
-  ["98%", "رضا العملاء"],
+  { value: "+15", label: "سنوات خبرة" },
+  { value: "+120", label: "مشروع منجز" },
+  { value: "+300", label: "مهندس وفني" },
+  { value: "98%", label: "رضا العملاء" },
+];
+
+const commitments = [
+  { icon: ShieldCheck, title: "السلامة", description: "بيئة عمل آمنة في كل موقع." },
+  { icon: BadgeCheck, title: "الجودة", description: "معايير دقيقة في كل تفصيل." },
+  { icon: Clock3, title: "الالتزام بالمواعيد", description: "تسليم واضح وفق الجدول المتفق عليه." },
+  { icon: Lightbulb, title: "الابتكار", description: "حلول أذكى لبناء أكثر كفاءة." },
 ];
 
 function WaIcon({ className }: { className?: string }) {
@@ -53,12 +76,21 @@ function WaIcon({ className }: { className?: string }) {
   );
 }
 
+function SectionHeading({ title, subtitle }: { title: string; subtitle: string }) {
+  return (
+    <div className="reveal mx-auto mb-16 max-w-3xl text-center md:mb-20">
+      <h2 className="font-display text-4xl leading-tight font-light tracking-tight md:text-6xl">{title}</h2>
+      <p className="mx-auto mt-5 max-w-[60ch] text-base leading-8 text-muted-foreground md:text-lg">{subtitle}</p>
+    </div>
+  );
+}
+
 function Index() {
   useEffect(() => {
     const els = document.querySelectorAll(".reveal");
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("is-visible")),
-      { threshold: 0.15 },
+      (entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("is-visible")),
+      { threshold: 0.12 },
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
@@ -66,126 +98,145 @@ function Index() {
 
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/70 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
-          <a href="#top" className="flex min-w-0 items-center gap-3">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-primary font-display text-lg font-bold text-primary-foreground">أ</span>
-            <span className="truncate font-display text-lg font-bold">{COMPANY}</span>
-            <span className="shrink-0 rounded-full border border-primary/60 bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">نموذج تجريبي</span>
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/75 backdrop-blur-xl">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
+          <a href="#top" className="flex min-w-0 items-center gap-3" aria-label={COMPANY}>
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-primary/30 bg-primary/10 font-display text-xl font-medium text-primary">أ</span>
+            <span className="truncate font-display text-lg font-medium">{COMPANY}</span>
+            <span className="shrink-0 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">نموذج تجريبي</span>
           </a>
-          <nav className="hidden items-center gap-7 text-sm text-muted-foreground md:flex">
-            <a href="#services" className="hover:text-primary">خدماتنا</a>
-            <a href="#projects" className="hover:text-primary">مشاريعنا</a>
-            <a href="#about" className="hover:text-primary">من نحن</a>
-            <a href="#contact" className="hover:text-primary">تواصل معنا</a>
+          <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex" aria-label="التنقل الرئيسي">
+            <a href="#services" className="transition-colors hover:text-primary">خدماتنا</a>
+            <a href="#projects" className="transition-colors hover:text-primary">مشاريعنا</a>
+            <a href="#about" className="transition-colors hover:text-primary">من نحن</a>
+            <a href="#contact" className="transition-colors hover:text-primary">تواصل معنا</a>
           </nav>
         </div>
       </header>
 
-      <section id="top" className="relative flex min-h-screen items-center overflow-hidden">
-        <ClientOnly fallback={null}>
-          <Suspense fallback={null}>
-            <Skyline />
-          </Suspense>
-        </ClientOnly>
-        <div className="pointer-events-none absolute inset-0 bg-linear-to-l from-background via-background/70 to-transparent" />
-        <div className="relative mx-auto w-full max-w-6xl px-5 pt-16">
-          <p className="mb-4 text-sm tracking-widest text-primary">مقاولات عامة · الرياض</p>
-          <h1 className="max-w-2xl font-display text-5xl leading-tight font-bold md:text-7xl">
-            نبني <span className="text-gold-gradient">مستقبل الرياض</span> بإتقان
-          </h1>
-          <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-            من الفكرة إلى التسليم، ننفّذ مشاريعكم السكنية والتجارية بجودة تليق بطموح رؤية المملكة 2030.
-          </p>
-          <div className="pointer-events-auto mt-10 flex flex-wrap gap-4">
-            <a href="#projects" className="rounded-md bg-primary px-7 py-3.5 font-medium text-primary-foreground shadow-[var(--shadow-gold)] transition hover:bg-gold-glow">شاهد مشاريعنا</a>
-            <a href={WA_LINK} target="_blank" rel="noreferrer" className="rounded-md border border-primary/50 px-7 py-3.5 font-medium text-primary transition hover:bg-primary/10">اطلب عرض سعر</a>
+      <main>
+        <section id="top" className="relative flex min-h-screen items-center justify-center overflow-hidden">
+          <ClientOnly fallback={null}>
+            <Suspense fallback={null}>
+              <Skyline />
+            </Suspense>
+          </ClientOnly>
+          <div className="pointer-events-none absolute inset-0 bg-background/45" />
+          <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-background via-transparent to-background/40" />
+          <div className="relative mx-auto w-full max-w-5xl px-5 pt-20 text-center">
+            <h1 className="font-display text-6xl leading-[1.15] font-light tracking-tight md:text-8xl lg:text-9xl">
+              نبني <span className="text-gold-gradient">ما لا يُبنى</span>
+            </h1>
+            <p className="mx-auto mt-7 max-w-[60ch] text-lg leading-8 text-muted-foreground md:text-xl">
+              ننفّذ مشاريع الرياض السكنية والتجارية بجودة تليق بطموحك.
+            </p>
+            <div className="mt-10 flex flex-row items-center justify-center gap-3 md:gap-4">
+              <a href={WA_LINK} target="_blank" rel="noreferrer" className="rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground shadow-[var(--shadow-gold)] transition hover:bg-gold-glow md:px-8 md:text-base">
+                اطلب عرض سعر
+              </a>
+              <a href="#projects" className="rounded-full border border-primary/50 bg-background/20 px-6 py-3.5 text-sm font-medium text-primary backdrop-blur-sm transition hover:bg-primary/10 md:px-8 md:text-base">
+                شاهد مشاريعنا
+              </a>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="services" className="mx-auto max-w-6xl px-5 py-28">
-        <div className="reveal mb-14">
-          <p className="text-sm text-primary">خدماتنا</p>
-          <h2 className="mt-2 font-display text-4xl font-bold">حلول متكاملة لكل مراحل البناء</h2>
-        </div>
-        <div className="grid gap-6 md:grid-cols-3">
-          {services.map((s, i) => (
-            <article key={s.n} className="reveal group rounded-lg border border-border bg-card p-8 transition hover:border-primary/60 hover:shadow-[var(--shadow-gold)]" style={{ transitionDelay: `${i * 120}ms` }}>
-              <span className="font-display text-4xl text-primary/40 transition group-hover:text-primary">{s.n}</span>
-              <h3 className="mt-6 text-2xl font-bold">{s.t}</h3>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{s.d}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="projects" className="border-y border-border bg-card/40 py-28">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="reveal mb-14">
-            <p className="text-sm text-primary">أعمالنا</p>
-            <h2 className="mt-2 font-display text-4xl font-bold">مشاريع منجزة نفخر بها</h2>
-          </div>
-          <div className="grid gap-6 md:grid-cols-3">
-            {projects.map((p, i) => (
-              <figure key={p.t} className="reveal group overflow-hidden rounded-lg border border-border bg-card" style={{ transitionDelay: `${i * 120}ms` }}>
-                <div className="aspect-[4/5] overflow-hidden">
-                  <img src={p.img} alt={p.t} loading="lazy" width={800} height={1000} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-                </div>
-                <figcaption className="flex items-center justify-between p-5">
-                  <div className="min-w-0">
-                    <h3 className="truncate text-lg font-bold">{p.t}</h3>
-                    <p className="text-sm text-muted-foreground">{p.l}</p>
-                  </div>
-                  <span className="shrink-0 text-sm text-primary">{p.y}</span>
-                </figcaption>
-              </figure>
+        <section aria-label="أرقام الشركة" className="border-y border-border bg-card/30">
+          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-12 px-5 py-16 md:grid-cols-4 md:px-8 md:py-20">
+            {stats.map((stat, index) => (
+              <div key={stat.label} className="reveal text-center" style={{ transitionDelay: `${index * 100}ms` }}>
+                <div dir="ltr" className="font-display text-5xl font-light text-primary md:text-6xl">{stat.value}</div>
+                <div className="mt-3 text-sm text-muted-foreground">{stat.label}</div>
+              </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="about" className="mx-auto grid max-w-6xl gap-14 px-5 py-28 md:grid-cols-2">
-        <div className="reveal">
-          <p className="text-sm text-primary">من نحن</p>
-          <h2 className="mt-2 font-display text-4xl font-bold">خبرة سعودية، والتزام لا يتغير</h2>
-          <p className="mt-6 leading-loose text-muted-foreground">
-            تأسست {COMPANY} في الرياض لتقدّم خدمات مقاولات متكاملة بمعايير عالمية. يضم فريقنا نخبة من المهندسين والفنيين
-            المؤهلين، ونعمل بشفافية كاملة مع عملائنا في كل مرحلة، من التصميم والتراخيص إلى التنفيذ والتسليم.
-          </p>
-        </div>
-        <div className="reveal grid grid-cols-2 gap-4">
-          {stats.map(([v, l]) => (
-            <div key={l} className="rounded-lg border border-border bg-card p-6">
-              <div className="font-display text-4xl font-bold text-gold-gradient">{v}</div>
-              <div className="mt-2 text-sm text-muted-foreground">{l}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="contact" className="px-5 pb-28">
-        <div className="reveal mx-auto max-w-6xl rounded-xl border border-primary/30 bg-card p-10 text-center md:p-16">
-          <h2 className="font-display text-4xl font-bold">لنبدأ مشروعك القادم</h2>
-          <p className="mx-auto mt-4 max-w-lg text-muted-foreground">تواصل معنا الآن عبر واتساب واحصل على استشارة مجانية وعرض سعر خلال 24 ساعة.</p>
-          <a href={WA_LINK} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-3 rounded-md bg-whatsapp px-8 py-4 text-lg font-bold text-primary-foreground transition hover:opacity-90">
-            <WaIcon className="h-6 w-6" /> تواصل عبر واتساب
-          </a>
-          <div className="mt-10 grid gap-4 text-sm text-muted-foreground sm:grid-cols-3">
-            <div>📍 الرياض، المملكة العربية السعودية</div>
-            <div dir="ltr">+966 50 000 0000</div>
-            <div>الأحد – الخميس، 8 ص – 6 م</div>
+        <section id="services" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-40 md:px-8 md:py-56">
+          <SectionHeading title="حلول متكاملة للبناء" subtitle="من الفكرة إلى التسليم، خبرة واحدة تدير كل التفاصيل." />
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {services.map((service, index) => {
+              const Icon = service.icon;
+              return (
+                <article key={service.title} className="reveal rounded-2xl border border-border bg-card p-8 transition duration-300 hover:border-primary/40 hover:bg-accent/40" style={{ transitionDelay: `${(index % 3) * 100}ms` }}>
+                  <Icon className="h-8 w-8 text-primary" strokeWidth={1.5} aria-hidden />
+                  <h3 className="mt-7 text-xl font-semibold">{service.title}</h3>
+                  <p className="mt-3 leading-7 text-muted-foreground">{service.description}</p>
+                </article>
+              );
+            })}
           </div>
+        </section>
+
+        <section id="projects" className="scroll-mt-20 border-y border-border bg-card/30 py-40 md:py-56">
+          <div className="mx-auto max-w-7xl px-5 md:px-8">
+            <SectionHeading title="مشاريع تترك أثرًا" subtitle="نماذج من أعمالنا السكنية والتجارية في الرياض." />
+            <div className="grid gap-7 lg:grid-cols-3">
+              {projects.map((project, index) => (
+                <figure key={project.title} className="reveal group overflow-hidden rounded-2xl border border-border bg-card" style={{ transitionDelay: `${index * 120}ms` }}>
+                  <div className="aspect-[4/3] overflow-hidden">
+                    <img src={project.img} alt={project.title} loading="lazy" width={800} height={600} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                  </div>
+                  <figcaption className="p-7">
+                    <p className="text-sm text-primary">{project.location}</p>
+                    <h3 className="mt-3 text-2xl font-semibold">{project.title}</h3>
+                    <p className="mt-3 leading-7 text-muted-foreground">{project.impact}</p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-40 md:px-8 md:py-56">
+          <SectionHeading title="لماذا أركان الرياض؟" subtitle="خبرة سعودية ومعايير عالمية، من الفكرة إلى التسليم." />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {commitments.map((commitment, index) => {
+              const Icon = commitment.icon;
+              return (
+                <article key={commitment.title} className="reveal rounded-2xl border border-border bg-card p-8 text-center" style={{ transitionDelay: `${index * 100}ms` }}>
+                  <Icon className="mx-auto h-8 w-8 text-primary" strokeWidth={1.5} aria-hidden />
+                  <h3 className="mt-6 text-xl font-semibold">{commitment.title}</h3>
+                  <p className="mt-3 leading-7 text-muted-foreground">{commitment.description}</p>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        <section id="contact" className="scroll-mt-20 border-t border-border bg-card/30 px-5 py-40 text-center md:py-56">
+          <div className="reveal mx-auto max-w-4xl">
+            <h2 className="font-display text-5xl leading-tight font-light tracking-tight md:text-7xl">لنبدأ مشروعك القادم</h2>
+            <p className="mx-auto mt-6 max-w-[60ch] text-lg leading-8 text-muted-foreground">استشارة مجانية وعرض سعر واضح خلال 24 ساعة.</p>
+            <a href={WA_LINK} target="_blank" rel="noreferrer" className="mt-10 inline-flex items-center gap-3 rounded-full bg-primary px-8 py-4 text-lg font-medium text-primary-foreground shadow-[var(--shadow-gold)] transition hover:bg-gold-glow">
+              <WaIcon className="h-6 w-6" />
+              تواصل عبر واتساب
+            </a>
+            <div className="mt-14 flex flex-col items-center justify-center gap-5 text-sm text-muted-foreground md:flex-row md:gap-10">
+              <a href="tel:+966500000000" dir="ltr" className="flex items-center gap-2 transition-colors hover:text-primary">
+                <Phone className="h-4 w-4" aria-hidden /> +966 50 000 0000
+              </a>
+              <div className="flex items-center gap-2"><MapPin className="h-4 w-4" aria-hidden /> الرياض، السعودية</div>
+              <div className="flex items-center gap-2"><Clock3 className="h-4 w-4" aria-hidden /> الأحد – الخميس، 8 ص – 6 م</div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-border py-10 text-sm text-muted-foreground">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 md:px-8">
+          <div>
+            <div className="font-display text-lg font-medium text-foreground">{COMPANY}</div>
+            <p className="mt-2">مقاولات عامة في الرياض.</p>
+          </div>
+          <nav className="flex gap-6 md:justify-center" aria-label="روابط التذييل">
+            <a href="#services" className="transition-colors hover:text-primary">الخدمات</a>
+            <a href="#projects" className="transition-colors hover:text-primary">المشاريع</a>
+            <a href="#about" className="transition-colors hover:text-primary">من نحن</a>
+          </nav>
+          <p className="md:text-left">© {new Date().getFullYear()} {COMPANY}</p>
         </div>
-      </section>
-
-      <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground">
-        © {new Date().getFullYear()} {COMPANY}. جميع الحقوق محفوظة.
       </footer>
-
-      <a href={WA_LINK} target="_blank" rel="noreferrer" aria-label="واتساب" className="fixed bottom-6 left-6 z-50 grid h-14 w-14 place-items-center rounded-full bg-whatsapp text-primary-foreground shadow-lg transition hover:scale-110">
-        <WaIcon className="h-7 w-7" />
-      </a>
     </div>
   );
 }
