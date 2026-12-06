@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Decisions
+- 3D hero (src/components/Skyline.tsx) is lazy-loaded inside ClientOnly: three.js must never run during SSR.
+- Site is Arabic RTL (html lang="ar" dir="rtl"); use logical layout, not left/right assumptions.
